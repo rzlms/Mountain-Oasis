@@ -871,3 +871,53 @@ License: GPL-2+
 
 ```
 
+
+
+## Mountain Oasis 0.9.0 and 0.10.0 — original authored additions
+
+The original 30 village/interior models and five landscape-expansion models below are new game-specific art. All earlier external asset credits remain unchanged.
+
+### village_detail
+
+Original, game-specific art by the Mountain Oasis project. No third-party input.
+
+- clay_bakery.glb — 3572 triangles; SHA-256 7c1f740bdb2ce1a35bb6395d2c8917743424342509630e284688d36b03b6a33d
+- clay_mill.glb — 2578 triangles; SHA-256 c8ed27bee68422b145955dc00060d135a958ce637c7259a7b833f6b54257e6e4
+- clay_press.glb — 3478 triangles; SHA-256 cc6f5b2e96af43d9b4475a7dbc60ada6ead280c6f5562c90d3cca36dba88e96b
+- clay_dairy.glb — 3270 triangles; SHA-256 6ab40bc97367b234d42f5bda0337d21652ec948dc0e5126fbb2bf6249fe07792
+- adobe_storage.glb — 3574 triangles; SHA-256 139cd350ce6c6081e288f0a17f0dc03c42d5bfa22973ecb931fcf3a0dbd66ba5
+- clay_home.glb — 3574 triangles; SHA-256 28a8a056d135724d09f15c889dca90523c84846cf79003f1020c22e65f2c1bd0
+- teal_home.glb — 3510 triangles; SHA-256 6c6e17c26aab52254d3b5f3e8b41bc4ba7b3234cfe7f087c194bf99f4c74cd74
+- village_warehouse.glb — 3766 triangles; SHA-256 d136a0d27571f07cfa4a5ca5f0ca54018938bca54dd07a5623bd9fcb0ae9f4dc
+- market.glb — 2188 triangles; SHA-256 c79e1ef1e22f487baf78cf3873b171ca8129d4bbdb0ed63ee952b1888c75b138
+- stable.glb — 864 triangles; SHA-256 e52ea27f7b3b11b3a177fcd145086ae04c8760030ffa2a7a4506aca9c9625d1c
+- terrain_grass.glb — 30 triangles; SHA-256 89223f5ddcf6467442e690f2363086467f2d1e2495df5cd308789060c84cac9a
+- grass_terrace.glb — 536 triangles; SHA-256 80944dd24a284d2f70e5fed93abfd76d3684d2a61e0611a22154a44fe21cea17
+- farm_foundation.glb — 2464 triangles; SHA-256 11588b1ea510b726676f44a9459e4a0ec32e0cd88ca37f671df0a356cc37697b
+- farm_station_wheat.glb — 2422 triangles; SHA-256 a44a758d99d89cb312d47fdc4950adc27f2c55789582b1cd60127a465453f4fa
+- farm_station_corn.glb — 2422 triangles; SHA-256 4c39c662455915009dd753044e5374dc26b37ca02807627515f7057e629d80b2
+- farm_station_tomato.glb — 2294 triangles; SHA-256 51855be592958b11c108e7ac87e6f060549def7e85369d777d96d2e3dc74e8d7
+- farm_station_potato.glb — 2294 triangles; SHA-256 1283d82bb24053bb095205a0bd434fac4d43eec413aaeb5c1ef709ff53397c6d
+- farm_station_olive.glb — 2294 triangles; SHA-256 08dae6f763727cf0d241306bb9f4c8814b278d1225a0144b1c9bf22797554922
+- farm_station_date.glb — 2294 triangles; SHA-256 5013f81380901e33dc6b161d89f4d7969748978e58b3cd6c525597afe5d51d4a
+- interior_floor.glb — 1320 triangles; SHA-256 88ff32c82707c071d6ba8c5e56aa9bd6e2b448e803a3f397c989c9e7dc711651
+- interior_shell.glb — 944 triangles; SHA-256 c6a7663ca49bc39db68ef34f723f2cdb934d5438acee0662e492577210f382fc
+- interior_lamp.glb — 156 triangles; SHA-256 435ed7c29376395c59b371bf2be95a714068ca87391f6aeac2d6e80303243d31
+- industrial_crate_rack.glb — 184 triangles; SHA-256 4f76c8336220cf227b1f5a63014c4a123a9d9b44b024ac42ef4c2583b6e541ac
+- industrial_mixer.glb — 368 triangles; SHA-256 8c5ef3db336aaa6fb6b032fd6b2da64d0f9783709b6b61ee2cc6c4807be52c8a
+- mixer_bowl.glb — 448 triangles; SHA-256 ac0e269093fe551c45b34abd233f3119232ff1dfb76ae9c818aa2215e9d81bd9
+- mixer_agitator.glb — 128 triangles; SHA-256 1f5039bb322f50a0b0b2f15728232de37da89b57006c6f524f4c0de97198d83a
+- industrial_conveyor.glb — 864 triangles; SHA-256 8d8215fd9a8aa461b53a2a4e0e74c691e84fe9a632a1c078465ffd82f5320251
+- industrial_control_board.glb — 244 triangles; SHA-256 c6307914a91313eb2b1a4ac29db0f84cb76d9edf47ca2b77c67b7f54ac49bef7
+- industrial_pipes.glb — 280 triangles; SHA-256 483e4733774d08843239d9136eb242973e831a020e6a5b8157318cebf068e306
+- farm_tool_wall.glb — 240 triangles; SHA-256 0a8b58ec51880446a42fdd81a3aa5dfc4447f19a797cfb19e9b43992fa7b89b0
+
+### landscape_expansion
+
+Original, game-specific art by the Mountain Oasis project. No third-party input.
+
+- palace_courtyard.glb — 4908 triangles; SHA-256 147113a627e461aa5a41c2dc2b47bbed04c9b460e0e654e74b0cc4bfb0adb9df
+- palace_garden.glb — 5164 triangles; SHA-256 b10de6bc6adb1759ca310eb8f41417bec14430f867db77af6210401a7f4a814f
+- palace_royal.glb — 4684 triangles; SHA-256 8f88443405f2fe7d73b1f9b0aeb46bb6df555a522aba1ca8f58e61111d5778cb
+- region_cypress.glb — 196 triangles; SHA-256 2c34cdf006e063174a2326a571763e7cf47e78ac1f4232ce77c8a4602348e491
+- region_wildflower.glb — 656 triangles; SHA-256 dca98841a7b6aa2fa22592153c37fe25b0924b7fff626e6057717c4dad622b84
