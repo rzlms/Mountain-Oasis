@@ -1,0 +1,75 @@
+<!DOCTYPE html>
+<html lang="ar" dir="rtl">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover,user-scalable=no">
+<meta name="theme-color" content="#193127">
+<meta name="apple-mobile-web-app-capable" content="yes">
+<meta name="apple-mobile-web-app-status-bar-style" content="black-translucent">
+<title>واحات الجبل | Mountain Oasis</title>
+<style>
+:root { color-scheme: dark; font-family: system-ui,-apple-system,"Segoe UI",Arial,sans-serif; }
+html,body { position:fixed; inset:0; margin:0; padding:0; overflow:hidden; background:#19291f; touch-action:none; overscroll-behavior:none; -webkit-user-select:none; user-select:none; }
+#canvas { display:block; border:0; outline:none; width:100%; height:100%; }
+#gate { position:absolute; inset:0; display:flex; justify-content:center; align-items:center; background:radial-gradient(ellipse at top,#597750,#1a3025 58%,#13251a); padding:max(18px,env(safe-area-inset-top)) max(18px,env(safe-area-inset-right)) max(18px,env(safe-area-inset-bottom)) max(18px,env(safe-area-inset-left)); box-sizing:border-box; }
+.card { width:min(540px,90vw); box-sizing:border-box; border:1px solid #b9cfa450; border-radius:24px; padding:clamp(22px,4vw,42px); text-align:center; background:#1c3327ba; box-shadow:0 12px 52px #06160bbb; color:#ecf2dd; }
+.brand { color:#e7d69c; font-size:clamp(28px,5vw,46px); font-weight:800; margin:.15em 0;}
+.subtitle { color:#c4d3bc; letter-spacing:.06em; direction:ltr; font-size:13px; text-transform:uppercase; }
+p { margin:15px 0; line-height:1.6; font-size:clamp(13px,2vw,17px); }
+button { color:#213520; background:#d4ddab; border:0; padding:15px 35px; min-height:48px; border-radius:14px; font-size:18px; font-weight:800; touch-action:manipulation; }
+button:disabled { opacity:.6; }
+#progress { width:100%; height:14px; accent-color:#cbda9b; margin:14px 0; display:none; }
+#notice { color:#f6d6aa; white-space:pre-wrap; overflow-wrap:anywhere; }
+.hint { color:#b4c6a9; font-size:12px; line-height:1.6; }
+#portrait { position:absolute; bottom:max(4px,env(safe-area-inset-bottom)); right:0; left:0; text-align:center; font-size:11px; color:#e8eddc; background:#1b2c23bb; pointer-events:none; display:none; }
+@media(orientation:portrait){body.started #portrait{display:block}}
+@media(max-height:390px){.card{padding:17px}.brand{font-size:30px}p{margin:5px 0;font-size:13px}.hint{font-size:10px}}
+</style>
+<link id="-gd-engine-icon" rel="icon" type="image/png" href="index.icon.png" />
+<link rel="apple-touch-icon" href="index.apple-touch-icon.png"/>
+<link rel="manifest" href="index.manifest.json">
+
+</head>
+<body>
+<canvas id="canvas" tabindex="0" aria-label="لعبة واحات الجبل"></canvas>
+<div id="portrait">أدر الآيفون أفقيًا للحصول على مساحة لعب أوضح</div>
+<noscript>يجب تشغيل JavaScript لتشغيل اللعبة.</noscript>
+<div id="gate">
+ <section class="card">
+  <div class="subtitle">Mountain Oasis · 0.11.0</div>
+  <div class="brand">واحات الجبل</div>
+  <p>ازرع وحوّل واحتفظ بتقدّمك في عالم ثلاثي الأبعاد.</p>
+  <button id="start" type="button">ابدأ اللعب</button>
+  <progress id="progress"></progress>
+  <p id="notice"></p>
+  <div class="hint">لأفضل تجربة استخدم Safari حديثًا، أدر الآيفون أفقيًا، واضغط إضافة إلى الشاشة الرئيسية من قائمة المشاركة إذا رغبت. يحفظ المتصفح التقدم محليًا؛ قد يزيله مسح بيانات الموقع أو التصفح الخاص.</div>
+ </section>
+</div>
+<script src="engine-transport.js"></script>
+<script src="index.js"></script>
+<script>
+const GODOT_CONFIG = {"args":[],"canvasResizePolicy":2,"emscriptenPoolSize":8,"ensureCrossOriginIsolationHeaders":false,"executable":"index","experimentalVK":false,"fileSizes":{"index.pck":10976424,"index.wasm":32012415},"focusCanvas":true,"gdextensionLibs":[],"godotPoolSize":4,"serviceWorker":"index.service.worker.js"};
+const GODOT_THREADS_ENABLED = false;
+const engine = new Engine(GODOT_CONFIG);
+const start = document.getElementById('start'), progress = document.getElementById('progress'), notice = document.getElementById('notice');
+const missing = Engine.getMissingFeatures({threads:GODOT_THREADS_ENABLED});
+function failure(err) {
+  notice.textContent="تعذّر تشغيل اللعبة. تأكد من استخدام Safari حديث يدعم WebGL 2 ثم أعد تحميل الصفحة.\n"+(err?.message||String(err));
+  progress.style.display='none';start.disabled=false;start.textContent='إعادة المحاولة';
+  start.onclick=()=>location.reload();
+}
+if(missing.length) failure(missing.join('\n'));
+else start.addEventListener('click',()=>{
+  start.disabled=true;start.textContent='جاري التحميل…';progress.style.display='block';notice.textContent='تحميل عالم اللعبة لأول مرة…';
+  engine.startGame({onProgress:(current,total)=>{
+    if(current>0&&total>0){progress.value=current;progress.max=total;notice.textContent='تم تحميل '+Math.round(current*100/total)+'٪';}
+    else{progress.removeAttribute('value');progress.removeAttribute('max');}
+  }}).then(()=>{
+    document.body.classList.add('started');document.getElementById('gate').remove();
+    document.getElementById('canvas').focus();
+  },failure);
+},{once:true});
+</script>
+</body>
+</html>
+
